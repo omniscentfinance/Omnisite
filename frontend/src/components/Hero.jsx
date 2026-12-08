@@ -65,7 +65,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Ladder orderflow — dice cosa facciamo prima ancora che si legga il testo */}
+        {/* Book dei future (decorativo, dati simulati) */}
         <OrderBookLadder className="fade-in-up delay-200" />
 
       </div>
