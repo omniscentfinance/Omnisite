@@ -31,15 +31,11 @@ const translations = {
         { n: "3+", l: "Anni" },
         { n: "24h", l: "Risposta" },
       ],
-      ladder: {
-        title: "EUR / USD · Depth",
-        live: "Live",
-        bid: "Bid",
-        price: "Prezzo",
-        ask: "Ask",
-        spread: "spread",
-        delta: "Delta cumulato",
-        imbalance: "Imbalance",
+      pulse: {
+        title: "Future · Movimento",
+        badge: "Illustrativo",
+        names: { gc: "Oro", nq: "Nasdaq 100", es: "S&P 500" },
+        note: "Animazione dimostrativa con dati simulati · non sono quotazioni reali",
       },
     },
     method: {
@@ -435,15 +431,11 @@ const translations = {
         { n: "3+", l: "Years" },
         { n: "24h", l: "Response" },
       ],
-      ladder: {
-        title: "EUR / USD · Depth",
-        live: "Live",
-        bid: "Bid",
-        price: "Price",
-        ask: "Ask",
-        spread: "spread",
-        delta: "Cumulative delta",
-        imbalance: "Imbalance",
+      pulse: {
+        title: "Futures · Motion",
+        badge: "Illustrative",
+        names: { gc: "Gold", nq: "Nasdaq 100", es: "S&P 500" },
+        note: "Demo animation with simulated data · not real market quotes",
       },
     },
     method: {

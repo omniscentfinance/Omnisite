@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { LangProvider, useLang } from "@/context/LangContext";
-import OrderBookLadder from "@/components/OrderBookLadder";
+import FuturesPulse from "@/components/FuturesPulse";
 import WaitlistForm from "@/components/WaitlistForm";
 import SignupTicker from "@/components/SignupTicker";
 import { useCountdown } from "@/hooks/useCountdown";
 import { LAUNCH_AT, launchDateLabel } from "@/lib/launch";
 
-const LOGO_URL = "/omniscent-logo.png";
+const LOGO_URL = `${process.env.PUBLIC_URL}/omniscent-logo.png`;
 const pad = (n) => String(n).padStart(2, "0");
 
 /** Countdown grande, al centro della pagina. */
@@ -156,9 +156,9 @@ function LaunchLandingContent() {
             </div>
           </div>
 
-          {/* Il book: unica cosa "viva" in pagina */}
+          {/* Future in movimento: decorazione, dati simulati */}
           <div className="fade-in-up delay-500 mt-16 lg:mt-20 max-w-[480px] mx-auto">
-            <OrderBookLadder />
+            <FuturesPulse />
           </div>
         </div>
       </main>

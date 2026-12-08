@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/context/LangContext";
-import OrderBookLadder from "@/components/OrderBookLadder";
+import FuturesPulse from "@/components/FuturesPulse";
 
 export default function Hero() {
   const { t } = useLang();
@@ -65,8 +65,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Ladder orderflow — dice cosa facciamo prima ancora che si legga il testo */}
-        <OrderBookLadder className="fade-in-up delay-200" />
+        {/* Future in movimento (decorativo, dati simulati) */}
+        <FuturesPulse className="fade-in-up delay-200" />
 
       </div>
     </section>
