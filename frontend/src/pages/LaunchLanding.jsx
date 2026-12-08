@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { LangProvider, useLang } from "@/context/LangContext";
 import FuturesPulse from "@/components/FuturesPulse";
+import OrderBookLadder from "@/components/OrderBookLadder";
 import WaitlistForm from "@/components/WaitlistForm";
 import SignupTicker from "@/components/SignupTicker";
 import { useCountdown } from "@/hooks/useCountdown";
@@ -156,8 +157,9 @@ function LaunchLandingContent() {
             </div>
           </div>
 
-          {/* Future in movimento: decorazione, dati simulati */}
-          <div className="fade-in-up delay-500 mt-16 lg:mt-20 max-w-[480px] mx-auto">
+          {/* Book dei future (ruota ogni 20 s) e future in movimento: decorazione, dati simulati */}
+          <div className="fade-in-up delay-500 mt-16 lg:mt-20 max-w-[1000px] mx-auto grid gap-6 lg:grid-cols-2 items-start">
+            <OrderBookLadder />
             <FuturesPulse />
           </div>
         </div>

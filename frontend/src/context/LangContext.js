@@ -31,6 +31,16 @@ const translations = {
         { n: "3+", l: "Anni" },
         { n: "24h", l: "Risposta" },
       ],
+      ladder: {
+        title: "Book",
+        bid: "Bid",
+        price: "Prezzo",
+        ask: "Ask",
+        spread: "spread",
+        delta: "Delta cumulato",
+        imbalance: "Imbalance",
+        contracts: "Contratti",
+      },
       pulse: {
         title: "Future · Movimento",
         badge: "Illustrativo",
@@ -431,6 +441,16 @@ const translations = {
         { n: "3+", l: "Years" },
         { n: "24h", l: "Response" },
       ],
+      ladder: {
+        title: "Book",
+        bid: "Bid",
+        price: "Price",
+        ask: "Ask",
+        spread: "spread",
+        delta: "Cumulative delta",
+        imbalance: "Imbalance",
+        contracts: "Contracts",
+      },
       pulse: {
         title: "Futures · Motion",
         badge: "Illustrative",
