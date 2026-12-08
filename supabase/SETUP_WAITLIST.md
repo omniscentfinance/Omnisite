@@ -131,3 +131,37 @@ delete from public.waitlist where lower(email) = lower('indirizzo@esempio.it');
 In `frontend/src/lib/launch.js` metti `LAUNCH_MODE = false`: la barra in alto e la
 sezione lancio spariscono, i piani tornano acquistabili. La tabella resta lì come
 archivio dei primi iscritti — comoda per riconoscere chi era in lista.
+
+## Avviso via email a ogni nuova iscrizione
+
+Funzione `supabase/functions/waitlist-notify`: un Database Webhook la chiama a ogni
+nuova riga di `waitlist` e lei manda una mail con nome, email, interesse, lingua,
+provenienza e orario. Rispondendo alla mail scrivi direttamente all'iscritto.
+Le mail partono con [Resend](https://resend.com) (piano gratuito: 3.000 mail al mese).
+
+1. **Resend.** Crea l'account con l'indirizzo su cui vuoi ricevere gli avvisi.
+   Poi *API Keys* → *Create API Key* (permesso "Sending access") e copia la chiave.
+   Senza un dominio verificato Resend manda solo all'indirizzo dell'account, che qui
+   è proprio quello che serve.
+2. **Funzione.** Supabase → *Edge Functions* → *Deploy a new function* → *Via Editor*,
+   nome `waitlist-notify`, incolla il contenuto di `index.ts` e pubblica.
+   Nelle impostazioni della funzione **disattiva "Verify JWT"**: la protezione è la
+   parola segreta del punto 3.
+3. **Secret.** *Edge Functions* → *Secrets*, aggiungi:
+   - `RESEND_API_KEY` = la chiave del punto 1
+   - `WAITLIST_NOTIFY_TO` = l'indirizzo che riceve gli avvisi
+   - `WAITLIST_WEBHOOK_SECRET` = una parola segreta lunga a piacere (es. 30 caratteri a caso)
+4. **Webhook.** *Database* → *Webhooks* (se serve, *Enable webhooks*) → *Create a new hook*:
+   - Name: `waitlist-notify`
+   - Table: `waitlist` · Events: solo **Insert**
+   - Type: **HTTP Request** · Method: **POST**
+   - URL: `https://xbjfpbegulqxwfyhfacg.supabase.co/functions/v1/waitlist-notify`
+   - HTTP Headers: aggiungi `x-webhook-secret` con la stessa parola del punto 3
+5. **Prova.** Iscriviti dalla home con un tuo indirizzo: in pochi secondi arriva la mail
+   "Nuovo iscritto al lancio". Se non arriva: *Edge Functions* → `waitlist-notify` → *Logs*.
+   Poi cancella la riga di prova dalla tabella.
+
+Un'iscrizione doppia (stessa email) non crea una riga nuova, quindi non manda un secondo avviso.
+
+Più avanti, con il dominio `omniscent.space` verificato su Resend, puoi aggiungere il
+secret `WAITLIST_NOTIFY_FROM` (es. `Omniscent <lancio@omniscent.space>`) per cambiare mittente.
