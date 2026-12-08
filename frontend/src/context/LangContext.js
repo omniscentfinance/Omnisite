@@ -341,11 +341,11 @@ const translations = {
       emailPlaceholder: "la-tua@email.it",
       interest: "Cosa ti interessa di più",
       interests: [
-        { value: "referto", label: "Il referto sulla mia operatività" },
-        { value: "corso", label: "Imparare il metodo da zero" },
-        { value: "advanced", label: "Contesto di mercato continuo" },
-        { value: "coaching", label: "Lavoro uno-a-uno" },
-        { value: "curioso", label: "Sto solo guardando" },
+        { value: "software", label: "Software di analisi e test avanzati" },
+        { value: "strategia", label: "Validazione della mia strategia" },
+        { value: "formazione", label: "Percorsi formativi" },
+        { value: "portafoglio", label: "Tracciamento e miglioramento del mio portafoglio di investimento" },
+        { value: "consulenze", label: "Consulenze private" },
       ],
       consent:
         "Acconsento a ricevere un'email quando la piattaforma apre. Nessun altro uso del mio indirizzo.",
@@ -746,11 +746,11 @@ const translations = {
       emailPlaceholder: "your@email.com",
       interest: "What interests you most",
       interests: [
-        { value: "referto", label: "The audit of my own trading" },
-        { value: "corso", label: "Learning the method from scratch" },
-        { value: "advanced", label: "Continuous market context" },
-        { value: "coaching", label: "One-to-one work" },
-        { value: "curioso", label: "Just looking" },
+        { value: "software", label: "Advanced analysis and testing software" },
+        { value: "strategia", label: "Validating my strategy" },
+        { value: "formazione", label: "Learning paths" },
+        { value: "portafoglio", label: "Tracking and improving my investment portfolio" },
+        { value: "consulenze", label: "Private consulting" },
       ],
       consent:
         "I agree to receive one email when the platform opens. No other use of my address.",

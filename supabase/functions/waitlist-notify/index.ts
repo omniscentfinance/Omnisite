@@ -20,14 +20,17 @@ const FROM = Deno.env.get("WAITLIST_NOTIFY_FROM") || "Omniscent <onboarding@rese
 
 // Valori del menu "Cosa ti interessa di più" nel form (LangContext → launch.interests).
 const INTEREST: Record<string, string> = {
-  referto: "Il referto sulla mia operatività",
-  corso: "Imparare il metodo da zero",
-  advanced: "Contesto di mercato continuo",
-  coaching: "Lavoro uno-a-uno",
-  curioso: "Sto solo guardando",
-  investing: "Investing",
-  trading: "Trading",
-  corsi: "Corsi",
+  software: "Software di analisi e test avanzati",
+  strategia: "Validazione della mia strategia",
+  formazione: "Percorsi formativi",
+  portafoglio: "Tracciamento e miglioramento del portafoglio di investimento",
+  consulenze: "Consulenze private",
+  // valori del vecchio menu, per eventuali iscrizioni già raccolte
+  referto: "Il referto sulla mia operatività (vecchio menu)",
+  corso: "Imparare il metodo da zero (vecchio menu)",
+  advanced: "Contesto di mercato continuo (vecchio menu)",
+  coaching: "Lavoro uno-a-uno (vecchio menu)",
+  curioso: "Sto solo guardando (vecchio menu)",
 };
 
 const esc = (s: unknown) =>
